@@ -3,30 +3,156 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "destination": "/de/", "permanent": true },
-    { "source": "/index.html", "destination": "/de/", "permanent": true },
-    { "source": "/de/chile/", "destination": "/de/", "permanent": true },
-    { "source": "/de/argentina/", "destination": "/de/", "permanent": true },
-    { "source": "/pt/chile/", "destination": "/pt/", "permanent": true },
-    { "source": "/pt/argentina/", "destination": "/pt/", "permanent": true }
+    {
+      "source": "/",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/de/chile/",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/de/argentina/",
+      "destination": "/de/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/",
+      "destination": "https://betano.su/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/company/",
+      "destination": "https://betano.su/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/sports/",
+      "destination": "https://betano.su/pt/sport/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/casino/",
+      "destination": "https://betano.su/pt/kazino/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/app/",
+      "destination": "https://betano.su/pt/prilozhenie/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/login/",
+      "destination": "https://betano.su/pt-br/betano-login/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/bonus/",
+      "destination": "https://betano.su/pt/bonus/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/payments/",
+      "destination": "https://betano.su/pt/pagamentos/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/noticias-betano/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-voltou/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-status-hoje/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/o-que-aconteceu-com-a-betano/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/por-que-a-betano-saiu-do-ar/",
+      "destination": "https://betano.su/pt-br/betano-fora-do-ar/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-bloqueada-no-brasil/",
+      "destination": "https://betano.su/pt-br/betano-site-oficial-bloqueado/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-mp-1394/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-stf/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-noticias-hoje/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/:path*",
+      "destination": "https://betano.su/pt/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/:path*",
+      "destination": "https://betano.su/pt/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]
 }
-
