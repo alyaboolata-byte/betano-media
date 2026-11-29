@@ -203,14 +203,14 @@ for(const u of urls){
  next.pages[u]={hash,lastmod:(old?.hash===hash||old?.hash===legacyHash)&&old?.lastmod?old.lastmod:today};
 }
 fs.writeFileSync(statePath,JSON.stringify(next,null,2)+"\n");
-const prioritySitemapLocales=new Set(["de","pt"]);
+const prioritySitemapLocales=new Set(["de"]);
 const sitemapUrls=Object.keys(L).flatMap(lang=>{
  const keys=prioritySitemapLocales.has(lang)?pages.filter(key=>!["chile","argentina"].includes(key)):[];
  return [url(lang),...keys.map(key=>url(lang,key))];
 });
 fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapUrls.map(u=>'<url><loc>'+u+'</loc><lastmod>'+next.pages[u].lastmod+'</lastmod></url>').join("")+'</urlset>');
-fs.writeFileSync(path.join(out,"sitemap-br-hot.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+hotUrls.map(u=>'<url><loc>'+u+'</loc><lastmod>'+today+'</lastmod></url>').join("")+'</urlset>');
-fs.writeFileSync(path.join(out,"robots.txt"),'User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\nSitemap: '+domain+'/sitemap-br-hot.xml\n');
+fs.writeFileSync(path.join(out,"sitemap-br-hot.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
+fs.writeFileSync(path.join(out,"robots.txt"),'User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n');
 const llms=[
  "# betano.media",
  "",
@@ -232,7 +232,7 @@ const llms=[
  "",
  "## Localized editions",
  "",
- ...Object.keys(L).map(lang=>"- ["+L[lang].name+"]("+url(lang)+")"),
+ ...Object.keys(L).filter(lang=>lang!=="pt").map(lang=>"- ["+L[lang].name+"]("+url(lang)+")"),
  "",
  "## Discovery",
  "",
