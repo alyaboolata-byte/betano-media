@@ -115,7 +115,7 @@
     },
     {
       "source": "/pt-br/:path*",
-      "destination": "https://betano.su/pt/",
+      "destination": "https://betano.su/pt-br/:path*",
       "permanent": true
     }
   ],
