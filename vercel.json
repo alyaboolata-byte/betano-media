@@ -64,6 +64,71 @@
       "permanent": true
     },
     {
+      "source": "/pt-br/status-betano/",
+      "destination": "https://betano.su/pt-br/status-betano/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-fora-do-ar/",
+      "destination": "https://betano.su/pt-br/betano-fora-do-ar/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-nao-abre/",
+      "destination": "https://betano.su/pt-br/betano-nao-abre/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-login-nao-funciona/",
+      "destination": "https://betano.su/pt-br/betano-login-nao-funciona/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-app-nao-funciona/",
+      "destination": "https://betano.su/pt-br/betano-app-nao-funciona/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-erro-de-localizacao/",
+      "destination": "https://betano.su/pt-br/betano-erro-de-localizacao/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-site-oficial-bloqueado/",
+      "destination": "https://betano.su/pt-br/betano-site-oficial-bloqueado/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-cassino-fora-do-ar/",
+      "destination": "https://betano.su/pt-br/betano-cassino-fora-do-ar/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-login/",
+      "destination": "https://betano.su/pt-br/betano-login/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-cadastro/",
+      "destination": "https://betano.su/pt-br/betano-cadastro/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-brasil/",
+      "destination": "https://betano.su/pt-br/betano-brasil/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-app/",
+      "destination": "https://betano.su/pt-br/betano-app/",
+      "permanent": true
+    },
+    {
+      "source": "/pt-br/betano-bonus/",
+      "destination": "https://betano.su/pt-br/betano-bonus/",
+      "permanent": true
+    },
+    {
       "source": "/pt-br/noticias-betano/",
       "destination": "https://betano.su/pt-br/status-betano/",
       "permanent": true
