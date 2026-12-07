@@ -30,7 +30,8 @@ for(let i=1;i<=6;i++){if(!fs.existsSync(path.join(out,"assets","screenshots","be
 const sitemap=fs.readFileSync(path.join(out,"sitemap.xml"),"utf8");
 const entries=[...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map(m=>({url:m[1],lastmod:m[2]}));
 const count=(sitemap.match(/<url>/g)||[]).length;
-if(count!==31)bad.push("main sitemap expected 31 priority URLs, got "+count);
+if(count!==23)bad.push("main sitemap expected 23 non-Portuguese priority URLs, got "+count);
+if(entries.some(({url})=>/^\/pt(?:-br)?\//.test(new URL(url).pathname)))bad.push("redirected PT URLs must not appear in sitemap");
 if((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)||[]).length!==count)bad.push("every sitemap URL must have a valid lastmod");
 if(entries.length!==count)bad.push("sitemap URL entries must contain exactly one loc followed by one valid lastmod");
 if(new Set(entries.map(e=>e.url)).size!==entries.length)bad.push("sitemap contains duplicate URLs");
@@ -50,7 +51,7 @@ const notFound=fs.readFileSync(path.join(out,"404.html"),"utf8");
 if(!/<meta name="robots" content="noindex,follow">/.test(notFound))bad.push("404 page must be noindex,follow");
 const hotSitemap=fs.readFileSync(path.join(out,"sitemap-br-hot.xml"),"utf8");
 const hotEntries=[...hotSitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map(m=>({url:m[1],lastmod:m[2]}));
-if(hotEntries.length!==9)bad.push("Brazil hot sitemap expected 9 URLs, got "+hotEntries.length);
+if(hotEntries.length!==0)bad.push("redirected Brazil hot sitemap must be empty, got "+hotEntries.length+" URLs");
 for(const {url} of hotEntries){
  const rel=new URL(url).pathname.replace(/^\//,""),file=path.join(out,rel,"index.html");
  if(!fs.existsSync(file)){bad.push(url+": hot sitemap target missing");continue;}
@@ -60,7 +61,8 @@ for(const {url} of hotEntries){
  if((s.match(/go\.apswatchbracelet\.com\/betano-media/g)||[]).length<5)bad.push(url+": insufficient offer links");
 }
 const robots=fs.readFileSync(path.join(out,"robots.txt"),"utf8");
-if(!robots.includes("Sitemap: https://betano.media/sitemap.xml\n")||!robots.includes("Sitemap: https://betano.media/sitemap-br-hot.xml\n"))bad.push("robots.txt must declare both sitemaps");
+if(!robots.includes("Sitemap: https://betano.media/sitemap.xml\n"))bad.push("robots.txt must declare the main sitemap");
+if(robots.includes("sitemap-br-hot.xml"))bad.push("robots.txt must not advertise the empty redirected Brazil sitemap");
 const llmsPath=path.join(out,"llms.txt");
 if(!fs.existsSync(llmsPath))bad.push("llms.txt missing");
 else{
