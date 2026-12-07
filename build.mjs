@@ -204,7 +204,7 @@ for(const u of urls){
 }
 fs.writeFileSync(statePath,JSON.stringify(next,null,2)+"\n");
 const prioritySitemapLocales=new Set(["de"]);
-const sitemapUrls=Object.keys(L).flatMap(lang=>{
+const sitemapUrls=Object.keys(L).filter(lang=>lang!=="pt").flatMap(lang=>{
  const keys=prioritySitemapLocales.has(lang)?pages.filter(key=>!["chile","argentina"].includes(key)):[];
  return [url(lang),...keys.map(key=>url(lang,key))];
 });
