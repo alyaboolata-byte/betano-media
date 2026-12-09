@@ -1,0 +1,33 @@
+name: HostUp package
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/hostup-package.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Build
+        run: npm run build
+      - name: Create HostUp archive
+        run: |
+          if [ -d dist ]; then ROOT=dist; elif [ -d public ]; then ROOT=public; else ROOT=.; fi
+          tar --exclude=.git --exclude=node_modules --exclude=.github -czf hostup-site.tar.gz -C "$ROOT" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hostup-site
+          path: hostup-site.tar.gz
+          if-no-files-found: error
+          retention-days: 7
