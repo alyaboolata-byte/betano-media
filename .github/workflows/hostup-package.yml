@@ -3,8 +3,8 @@ name: HostUp package
 on:
   workflow_dispatch:
   push:
-    paths:
-      - ".github/workflows/hostup-package.yml"
+    branches:
+      - main
 
 jobs:
   package:
