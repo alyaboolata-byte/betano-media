@@ -209,8 +209,8 @@ const sitemapUrls=Object.keys(L).filter(lang=>lang!=="pt").flatMap(lang=>{
  return [url(lang),...keys.map(key=>url(lang,key))];
 });
 fs.writeFileSync(path.join(out,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapUrls.map(u=>'<url><loc>'+u+'</loc><lastmod>'+next.pages[u].lastmod+'</lastmod></url>').join("")+'</urlset>');
-fs.writeFileSync(path.join(out,"sitemap-br-hot.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
-fs.writeFileSync(path.join(out,"robots.txt"),'User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\n');
+fs.writeFileSync(path.join(out,"sitemap-br-hot.xml"),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+hotUrls.map(u=>'<url><loc>'+u+'</loc><lastmod>'+today+'</lastmod></url>').join("")+'</urlset>');
+fs.writeFileSync(path.join(out,"robots.txt"),'User-agent: *\nAllow: /\nSitemap: '+domain+'/sitemap.xml\nSitemap: '+domain+'/sitemap-br-hot.xml\n');
 const llms=[
  "# betano.media",
  "",
