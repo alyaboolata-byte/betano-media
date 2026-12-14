@@ -5,12 +5,12 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "/de/",
+      "destination": "https://betano.media/de/",
       "permanent": true
     },
     {
       "source": "/index.html",
-      "destination": "/de/",
+      "destination": "https://betano.media/de/",
       "permanent": true
     },
     {
