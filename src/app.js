@@ -1,3 +1,25 @@
+const trackingKeys=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","sub_id","click_id"];
+const trackingStoreKey="betano_media_referral_v1";
+const currentTracking=Object.fromEntries(
+ trackingKeys.map(key=>[key,new URLSearchParams(window.location.search).get(key)]).filter(([,value])=>value)
+);
+let tracking={};
+try{tracking=JSON.parse(sessionStorage.getItem(trackingStoreKey)||"{}");}catch{}
+if(Object.keys(currentTracking).length){
+ tracking={...tracking,...currentTracking};
+ try{sessionStorage.setItem(trackingStoreKey,JSON.stringify(tracking));}catch{}
+}
+document.querySelectorAll('a[href^="https://go.apswatchbracelet.com/betano-media"]').forEach(link=>{
+ try{
+  const target=new URL(link.href);
+  for(const [key,value] of Object.entries(tracking))if(value&&!target.searchParams.has(key))target.searchParams.set(key,value);
+  link.href=target.toString();
+ }catch{}
+});
+if(typeof window.clarity==="function"){
+ for(const [key,value] of Object.entries(tracking))if(value)window.clarity("set",key,value);
+}
+
 const menu=document.querySelector(".menu-btn");
 const nav=document.querySelector(".nav");
 if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});}
