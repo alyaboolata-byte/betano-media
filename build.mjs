@@ -27,7 +27,7 @@ const targetAffiliate="https://go.apswatchbracelet.com/betano-media";
 const affiliateFor=lang=>["de","pl","it"].includes(lang)?targetAffiliate:affiliate;
 const routeAffiliate=(html,lang)=>html.replaceAll(affiliate,affiliateFor(lang));
 const domain="https://betano.media";
-const assetVersion="20261101-1";
+const assetVersion="20261215-1";
 const indexNowKey="4e7db1d1c6f24e98a73c42c699f5eb41";
 const googleVerification='<meta name="msvalidate.01" content="0DE36A8DCEE7B75181435A6ED39F3AAC"><meta name="google-site-verification" content="2YuDynybzfzs2Ez7LLfH38_fbhQMXISIvYx28pkqW9g">';
 
